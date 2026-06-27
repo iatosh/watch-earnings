@@ -1,0 +1,70 @@
+name: WatchEarnings
+options:
+  bundleIdPrefix: com.watchearnings
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "16.0"
+    watchOS: "9.0"
+  xcodeVersion: "15.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+
+  # ─── iOS companion app ────────────────────────────────────────────────────
+  WatchEarnings:
+    type: application
+    platform: iOS
+    sources:
+      - path: WatchEarnings
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.watchearnings.app
+        INFOPLIST_FILE: WatchEarnings/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+    entitlements:
+      path: WatchEarnings/WatchEarnings.entitlements
+    dependencies:
+      - target: WatchApp
+        embed: true
+
+  # ─── watchOS app ──────────────────────────────────────────────────────────
+  WatchApp:
+    type: application
+    platform: watchOS
+    productName: "WatchEarnings Watch App"
+    sources:
+      - path: WatchApp
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.watchearnings.app.watchkitapp
+        PRODUCT_NAME: "WatchEarnings Watch App"
+        INFOPLIST_FILE: WatchApp/Info.plist
+        COMPANION_APP_BUNDLE_IDENTIFIER: com.watchearnings.app
+    entitlements:
+      path: WatchApp/WatchApp.entitlements
+    dependencies:
+      - target: Complication
+        embed: true
+
+  # ─── WidgetKit complication ───────────────────────────────────────────────
+  Complication:
+    type: app-extension
+    platform: watchOS
+    productName: EarningsComplication
+    sources:
+      - path: Complication
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.watchearnings.app.watchkitapp.complication
+        PRODUCT_NAME: EarningsComplication
+        INFOPLIST_FILE: Complication/Info.plist
+    entitlements:
+      path: Complication/Complication.entitlements
